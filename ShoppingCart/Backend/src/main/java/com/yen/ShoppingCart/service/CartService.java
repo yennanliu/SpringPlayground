@@ -99,11 +99,6 @@ public class CartService {
     }
 
     @Transactional
-    public void deleteCartItems(int userId) {
-        cartRepository.deleteAll();
-    }
-
-    @Transactional
     public void deleteUserCartItems(User user) {
         cartRepository.deleteByUser(user);
     }

@@ -54,7 +54,7 @@ public class CartController {
     @GetMapping("/")
     public ResponseEntity<CartDto> getCartItems(@RequestParam("token") String token) throws AuthenticationFailException {
 
-        log.info("getCartItems : token = " + token);
+        log.info("getCartItems");
         authenticationService.authenticate(token);
         User user = authenticationService.getUser(token);
         CartDto cartDto = cartService.listCartItems(user);
