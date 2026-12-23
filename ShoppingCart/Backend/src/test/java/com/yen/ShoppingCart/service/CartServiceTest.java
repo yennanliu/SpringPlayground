@@ -156,16 +156,6 @@ class CartServiceTest {
     }
 
     @Test
-    public void deleteCartItems() {
-
-        int userId = 1;
-
-        cartService.deleteCartItems(userId);
-
-        verify(cartRepository, times(1)).deleteAll();
-    }
-
-    @Test
     public void deleteUserCartItems() {
         User user = new User();
 

@@ -87,7 +87,6 @@ public class OrderService {
         log.info("successURL = " + successURL + ", failedURL = " + failedURL);
 
         Stripe.apiKey = apiKey;
-        log.info("apiKey = " + apiKey + " Stripe.apiKey = " + Stripe.apiKey);
 
         List<SessionCreateParams.LineItem> sessionItemsList = new ArrayList<>();
         for (CheckoutItemDto checkoutItemDto : checkoutItemDtoList) {

@@ -67,7 +67,7 @@ public class AuthService {
     public SpotifyApi initializeSpotifyApi() {
         if (this.spotifyApi == null) {
             this.spotifyApi = getSpotifyClient();
-            log.info("SpotifyApi initialized with access token: {}", this.spotifyApi.getAccessToken());
+            log.info("SpotifyApi initialized");
         }
         return this.spotifyApi;
     }
@@ -95,11 +95,11 @@ public class AuthService {
 
     public SpotifyApi getSpotifyClient() {
 
-        log.info("(getSpotifyApi) current accessToken = " + this.accessToken);
+        log.info("(getSpotifyApi) has accessToken = {}", this.accessToken != null);
         // lazy approach
         if (this.accessToken == null) {
             this.accessToken = this.getToken();
-            log.info("(getSpotifyApi) new accessToken = " + accessToken);
+            log.info("(getSpotifyApi) new accessToken obtained");
             this.spotifyApi = this.getSpotifyClientWithIdAndSecretAndRedirectUrlAndToken();
         }
 
@@ -119,7 +119,6 @@ public class AuthService {
 
             final ClientCredentials clientCredentials = clientCredentialsRequest.execute();
             token = clientCredentials.getAccessToken();
-            log.info(">>> token = " + token);
             // Set access token for further "spotifyApi" object usage
             spotifyApi.setAccessToken(clientCredentials.getAccessToken());
             log.info("get token OK !!");
@@ -132,7 +131,7 @@ public class AuthService {
 
     public SpotifyApi authClientWithAuthCode(SpotifyApi spotifyApi, String authCode) {
 
-        log.info("Authorize spotifyApi with Auth Code = {}", authCode);
+        log.info("Authorize spotifyApi with auth code");
         this.authCode = authCode;
 
         try {
@@ -148,8 +147,7 @@ public class AuthService {
             this.accessToken = authorizationCodeCredentials.getAccessToken();
             this.refreshToken = authorizationCodeCredentials.getRefreshToken();
 
-            log.info("Access Token = {}", this.accessToken);
-            log.info("Refresh Token = {}", this.refreshToken);
+            log.info("Access and refresh tokens obtained");
 
             // Set tokens to Spotify API instance
             spotifyApi.setAccessToken(this.accessToken);

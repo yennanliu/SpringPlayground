@@ -35,7 +35,7 @@ public class WishListController {
   @GetMapping("/{token}")
   public ResponseEntity<List<ProductDto>> getWishList(@PathVariable("token") String token) {
 
-        log.info("(getWishList) token = " + token);
+        log.info("(getWishList)");
         int user_id = authenticationService.getUser(token).getId();
         List<WishList> body = wishListService.readWishList(user_id);
         List<ProductDto> products = new ArrayList<ProductDto>();
@@ -49,7 +49,7 @@ public class WishListController {
     @PostMapping("/add")
     public ResponseEntity<ApiResponse> addWishList(@RequestBody Product product, @RequestParam("token") String token) {
 
-        log.info("(addWishList) token = " + token);
+        log.info("(addWishList)");
         authenticationService.authenticate(token);
         User user = authenticationService.getUser(token);
         WishList wishList = new WishList(user, product);

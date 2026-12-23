@@ -54,7 +54,7 @@ public class OrderController {
     public ResponseEntity<ApiResponse> placeOrder(@RequestParam("token") String token, @RequestParam("sessionId") String sessionId)
             throws AuthenticationFailException {
 
-        log.info("(placeOrder) token = " + token);
+        log.info("(placeOrder)");
         // validate token
         authenticationService.authenticate(token);
         // retrieve user
@@ -69,7 +69,7 @@ public class OrderController {
     @GetMapping("/")
     public ResponseEntity<List<Order>> getAllOrders(@RequestParam("token") String token) throws AuthenticationFailException {
 
-        log.info("(getAllOrders) token = " + token);
+        log.info("(getAllOrders)");
         // validate token
         authenticationService.authenticate(token);
         // retrieve user
@@ -85,7 +85,7 @@ public class OrderController {
     public ResponseEntity<Object> getOrderById(@PathVariable("id") Integer id, @RequestParam("token") String token)
             throws AuthenticationFailException {
 
-        log.info("(getOrderById) token = " + token + " id = " + id);
+        log.info("(getOrderById) id = " + id);
         // validate token
         authenticationService.authenticate(token);
         try {
